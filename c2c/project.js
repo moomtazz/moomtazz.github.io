@@ -2,45 +2,41 @@
 // The chat screens are stills rendered from HTML at 3x (c2c/images/ctc-*.webp) and the replies use the prototype's own wording.
 // The ledger is drawn here with sample data, and the cover is an illustration drawn in canvas.
 window.C2CProject = {
-  work: { a: 'c2c', name: 'Chat to Core', cat: 'Multimodal AI, Fintech', yr: '2026', hex: '#00a884', award: 'Team entry, PIDI Digdaya Hackathon 2026',
+  work: { a: 'c2c', name: 'Chat to Core', cat: 'Multimodal AI, Fintech', yr: '2026', hex: '#ffb547', award: 'Team entry, PIDI Digdaya Hackathon 2026',
     short: 'A WhatsApp assistant that turns a small shop\'s chats, voice notes and transfer receipts into bookkeeping.',
     p: 'A WhatsApp assistant for small businesses: it reads typed notes, voice notes and transfer receipts, records them in a ledger and sends a weekly report.',
     stats: [['3', 'message types it reads'], ['< 10 min', 'daily bookkeeping target']], tags: ['FastAPI', 'Groq', 'Whisper', 'SQLite'],
-    pal: [[.004, .02, .015], [.05, .6, .35], [.6, .95, .75]], sc: .8 },
+    pal: [[.03, .02, .004], [.7, .45, .08], [.98, .8, .4]], sc: .8 },
 
   case: {
-    tones: [[1, 1, 'tint'], [2, 2, 'paper']],
+    tones: [[1, 1, 'tint']],
     type: 'Multimodal AI, financial software', deliv: 'Working prototype, WhatsApp webhook, transaction ledger, weekly report',
-    cover: { src: 'ctc-warung', f: 'bleed' }, slide: { src: 'ctc-warung', k: 'Small shops at dusk, drawn for this page' },
-    intro: 'A small frozen food shop takes orders on WhatsApp and gets paid in cash or by transfer, so its records end up [[scattered across chats.]] Chat to Core is a WhatsApp assistant that turns those messages into [[a ledger and a weekly report.]]',
-    aside: ['Our team built it for the PIDI Digdaya Hackathon 2026. The proposal describes the full product, and the prototype covers the core loop: read a message, record it, confirm it in the chat.',
-      'Every name, amount and receipt on this page is sample data.'],
+    cover: { f: 'art' },
+    intro: 'A small frozen food shop takes orders on WhatsApp and gets paid in cash or by transfer, so its records end up [[scattered across chats.]] Chat to Core is a WhatsApp assistant that turns those messages into [[a ledger and a weekly report]] that a lender can read as well.',
+    aside: ['The prototype covers the core loop of reading a message, recording it and confirming it in the same chat. The design goes further, because every receipt image is tested for edits before its amount counts and the ledger grows into a credit record.'],
     blocks: [
-      { t: 'vision', lab: 'The idea', h: 'Bookkeeping for small shops, through the WhatsApp chat they already use.', p: 'No new app to install. Owners keep chatting the way they do now, and the records are kept for them.' },
-      { t: 'facts', lab: 'The problem', h: 'Most small businesses in Indonesia have no financial statements, so banks cannot assess them.', p: 'The proposal starts from three numbers.',
-        cards: [['77.5%', 'of MSMEs have no financial statements', 'Cited by the Ministry of Finance (DJPb) in 2024. Without statements, a loan application stalls.'],
-          ['90%', 'of businesses use chat apps at every step of a sale', 'From Meta and BCG, WhatsApp Business Summit 2024.'],
-          ['15–30%', 'of revenue leaks when records are inconsistent', 'Reported for 67% of MSMEs by LPPI in 2022.']] },
-      { t: 'ctcCards', lab: 'How it works', h: 'Type it, say it, or forward the receipt.', p: 'Each message is read, recorded and confirmed in the same chat, usually within a few seconds.',
-        items: [['ctc-c-text', 'A typed note', 'Llama 3.1 8B on Groq reads the amount, whether it is income or an expense, and the category.'],
-          ['ctc-c-voice', 'A voice note', 'Whisper large v3 turbo transcribes the Indonesian audio. The transcript then goes through the same step as a typed note.'],
-          ['ctc-c-receipt', 'A transfer receipt', 'Llama 4 Scout reads the amount, sender and status. Only a successful transfer is recorded as income.']],
-        note: 'Chat screens recreated with sample data. The replies use the exact wording from the prototype code.' },
-      { t: 'ctcLedger', lab: 'The ledger', h: 'Every recorded message ends up in one table.', p: 'Income and expenses from all three kinds of message land in the same table with a category, the totals stay up to date, and the weekly report is built from it.',
+      { t: 'vision', lab: 'The idea', h: 'Bookkeeping for small shops, through the WhatsApp chat they already use', p: 'There is no new app to install, because owners keep chatting the way they do now and the records are kept for them.' },
+      { t: 'kin', mp: 'lost', pre: 'The share of small businesses that banks cannot assess is', num: 77.5, dec: 1, suf: '%', post: 'because their sales never reach a statement', sub: 'Their money moves through chats, cash and transfer screenshots, which a loan officer cannot add up. Cited by the Ministry of Finance (DJPb) in 2024.' },
+      { t: 'facts', lab: 'The problem', h: 'Why the records never get written', p: 'Three numbers sit behind it',
+        cards: [['90%', 'of businesses use chat apps at every step of a sale', 'From Meta and BCG, WhatsApp Business Summit 2024.'],
+          ['15–30%', 'of revenue leaks when records are inconsistent', 'Reported for 67% of MSMEs by LPPI in 2022.'],
+          ['3–4 h', 'of recap a day, copied out of chats', 'The time the assistant is meant to give back to the owner.']] },
+      { t: 'ctcPhone', lab: 'Try it', h: 'Send a message and watch the ledger fill in', p: 'Choose a kind of message, or let a day of sales play by itself. Every name and amount is sample data, and the replies use the wording of the prototype.', how: 'Llama 3.1 8B on Groq reads the amount, whether it is income or an expense, and the category.' },
+      { t: 'ctcLedger', lab: 'The ledger', h: 'Every recorded message ends up in one table', p: 'Income and expenses from all three kinds of message land in the same table with a category, the totals stay up to date, and the weekly report is built from it.',
         rows: [['Sen 08.12', 'receipt', 'Nugget dan sosis dari distributor', 'Stok', -320000], ['Sen 10.41', 'text', 'Nugget ayam 2 bungkus, tunai', 'Penjualan', 55000],
           ['Sen 13.05', 'voice', 'Es batu dan plastik kemasan', 'Bahan', -18000], ['Sel 09.30', 'receipt', 'Transfer Bu Rina, sosis dan nugget', 'Penjualan', 110000],
           ['Sel 16.22', 'text', 'Dimsum 3 pak, tunai', 'Penjualan', 75000], ['Rab 11.10', 'voice', 'Token listrik freezer', 'Operasional', -100000],
           ['Rab 15.48', 'receipt', 'Pesanan risol frozen, Pak Dodi', 'Penjualan', 150000], ['Kam 19.40', 'receipt', 'Pesanan arisan, transfer', 'Penjualan', 210000]] },
-      { t: 'ctcPlans', lab: 'Business model', h: 'Free to start, paid once the shop grows.', p: 'The three plans from the proposal.',
+      { t: 'ctcPlans', lab: 'Business model', h: 'Free to start, paid once the shop grows', p: 'The three plans from the proposal.',
         plans: [['Free', 'Rp0', 'Up to 100 transactions a month. The way most shops would start.'],
           ['Pro', 'Rp49.000 a month', 'Full financial reports and a monthly credit score based on real transactions.'],
           ['Business', 'Rp149.000 a month', 'Business advice from a RAG assistant, and several users on one shop.']],
         note: 'Target in the proposal: 10,000 Pro users by month 12, about Rp588 million in yearly recurring revenue.' }
     ],
-    impact: { h: 'What the prototype does today, and what comes next.', p: 'Today the prototype reads typed notes, voice notes and receipts, keeps the ledger and builds the weekly report. The credit score, the RAG assistant and the checks for edited receipts are planned in the proposal.',
+    impact: { h: 'What the prototype does today, and what comes next', p: 'Today the prototype reads typed notes, voice notes and receipts, keeps the ledger and builds the weekly report. The credit score, the RAG assistant and the checks for edited receipts are planned in the proposal.',
       rows: [['3', 'message types', 'Typed notes, Indonesian voice notes and transfer receipts.'], ['< 3 s', 'reply target', 'For the confirmation message, as set in the proposal.'],
         ['< 10 min', 'daily bookkeeping', 'Down from about 4 hours a day, the time saving the proposal aims for.'], ['10,000', 'Pro users by month 12', 'The proposal\'s target, about Rp588 million a year in recurring revenue.']] },
-    tags: ['FastAPI', 'WhatsApp Cloud API', 'Groq', 'Llama 3.1 8B', 'Whisper', 'Llama 4 Scout', 'SQLite', 'ReportLab']
+    tags: ['FastAPI', 'WhatsApp Cloud API', 'Groq', 'Llama 3.1 8B', 'Whisper', 'Llama 4 Scout', 'SQLite', 'ReportLab', 'YOLOv8', 'PaddleOCR']
   },
 
   // Home and hero: three small shops at dusk, a warung, a frozen food stall and a food cart, under a string of lights.

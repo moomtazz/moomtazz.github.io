@@ -1,7 +1,7 @@
 <!doctype html><html><head>
 <link rel="icon" href="data:,"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 </style><link rel="stylesheet" href="capy/demos.css">
-<link rel="stylesheet" href="c2c/project.css">
+<link rel="stylesheet" href="c2c/project.css?v=2">
 <link rel="stylesheet" href="eclipse/levels.css">
 <link rel="stylesheet" href="mockups/mockups.css">
 </head><body>
@@ -1920,7 +1920,11 @@ kbd.w { min-width: 70px; }
 <div class="dot" id="dot" aria-hidden="true"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="c2c/project.js"></script>
+<script src="c2c/project.js?v=2"></script>
+<script src="more/protein.js?v=2"></script>
+<script src="more/projects.js?v=2"></script>
+<script src="more/phone.js?v=2"></script>
+<script src="more/stories.js?v=2"></script>
 <script src="capy/models.js"></script>
 <script src="capy/renderer.js"></script>
 <script src="capy/demos.js"></script>
@@ -2017,7 +2021,7 @@ kbd.w { min-width: 70px; }
       p: 'A 3D roguelite in Unity where six kinds of enemies perceive, remember and make tactical decisions, with a test lab that checks them.',
       stats: [['12 / 12', 'AI tests passed'], ['6', 'enemy brains']], tags: ['Unity', 'C#', 'Behavior trees', 'A*'],
       pal: [[.004, .02, .02], [.2, .8, .75], [.8, 1, .95]], sc: .8 }
-  ];
+  ].concat(window.MoreProjects.works);
   var NEWS = [
     { d: 'Sep 2026', t: 'SIGAP-DIY wins at the Yogyakarta Economic Symposium, Bank Indonesia DIY', a: 'sigap' },
     { d: '2026', t: 'MP-CRL ranks 6th nationally at BRINathon, IRIFair 2026', a: 'mpcrl' },
@@ -4421,6 +4425,7 @@ var TAB = {
   }
 
   C2CProject.install({BLK:BLK,secHead:secHead,IMGS:IMGS,esc:esc});
+  window.MoreProjects.blocks({ BLK: BLK, SCR: SCR, VIS: VIS, loop: loop, secHead: secHead, esc: esc });
   // ---------- r3: the home elements keep their size; the project title moves to where the scene leaves room ----------
   // A scene can list the boxes its subject occupies on the home canvas (draw.avoid, in CSS px). The title tries its
   // usual place first, then lower, then at the top, at full size and then smaller, and takes the first spot that is clear.
@@ -4449,6 +4454,7 @@ var TAB = {
     eclipse:  { t: { fs: 100 } },
     capy:     { t: { fs: 92, top: 80 }, d: { x: 1290, top: 96, w: 230, ch: 24 }, s: { x: 1290, top: 238, w: 230, cmp: 1, sm: 1 } }
   };
+  window.MoreProjects.install({ VIZ: VIZ, CASES: CASES, SCENES: SCENES, ART: ART, HL: HL, head: head, note: note, bars: bars, stepsPlay: stepsPlay, loop: loop, esc: esc });
   function descChars(w) { var L = HL[w.a]; return innerWidth >= 761 && L && L.d && L.d.ch ? L.d.ch : 34; }
   function titleLines(w) { var L = HL[w.a]; return innerWidth >= 761 && L && L.t && L.t.lines ? L.t.lines : [[w.name]]; }
   function placeTitle(w) {

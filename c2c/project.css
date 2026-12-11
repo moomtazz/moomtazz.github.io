@@ -24,8 +24,8 @@
 .lg-s path { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .lg-s em { font-style: normal; font-size: 15px; }
 .lg-r b, .lg-tot b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.lg-r b.in, .lg-tot b.in { color: #46d6a6; }
-.lg-r b.out, .lg-tot b.out { color: #ff8b7b; }
+.lg-r b.in, .lg-tot b.in { color: #ffd596; }
+.lg-r b.out, .lg-tot b.out { color: #ff9a78; }
 .lg-tot { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px 36px; padding: 16px 0 0; font-size: 16px; color: rgb(var(--on, 255 255 255) / .75); }
 .lg-tot b { margin-left: 8px; color: rgb(var(--on, 255 255 255)); font-size: 18px; }
 .ctc-ledger .lg-r, .ctc-ledger .lg-tot { opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i) * 240ms + .2s); }

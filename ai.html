@@ -4182,9 +4182,9 @@ kbd.w { min-width: 70px; }
     var old = document.querySelector('.mascot'); if (old) old.remove();
     if (!c.mascot) return;
     var m = document.createElement('div'); m.className = 'mascot'; m.setAttribute('aria-live', 'polite');
-    m.innerHTML = '<span class="ms-b"><b>' + esc(c.mascot.name) + '</b><span class="ms-t"></span></span><img class="ms-i" src="' + (IMGS[c.mascot.img] || '') + '" alt="">';
+    m.innerHTML = '<span class="ms-b"><b>' + esc(c.mascot.name) + '</b><span class="ms-tx"></span></span><img class="ms-i" src="' + (IMGS[c.mascot.img] || '') + '" alt="">';
     caseEl.appendChild(m);
-    var said = [].slice.call(root.querySelectorAll('[data-say]')), txt = m.querySelector('.ms-t'), cur = null;
+    var said = [].slice.call(root.querySelectorAll('[data-say]')), txt = m.querySelector('.ms-tx'), cur = null;
     loop(root, function () {
       var vh = innerHeight, best = null, bd = 1e9;
       for (var i = 0; i < said.length; i++) { var r = said[i].getBoundingClientRect(); if (r.bottom < vh * .25 || r.top > vh * .7) continue; var d = Math.abs(r.top - vh * .3); if (d < bd) { bd = d; best = said[i]; } }
